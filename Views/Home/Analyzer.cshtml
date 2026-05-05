@@ -1,0 +1,168 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Password Analyzer</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: url('/img/2.jpg') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .container {
+            background: rgba(30,41,59,0.9);
+            padding: 40px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 15px;
+        }
+
+            input:focus {
+                outline: none;
+                border: 2px solid #22C55E;
+            }
+
+            .btn {
+                background: linear-gradient(135deg, #22C55E, #16A34A);
+                padding: 14px;
+                border: none;
+                border-radius: 12px;
+                color: white;
+                cursor: pointer;
+                width: 100%;
+                font-size: 16px;
+                font-weight: bold;
+                transition: all 0.3s ease;
+                box-shadow: 0 0 10px rgba(34,197,94,0.4);
+                position: relative;
+                overflow: hidden;
+            }
+
+                /* Glow effect */
+                .btn:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 0 15px rgba(34,197,94,0.8), 0 0 30px rgba(34,197,94,0.6);
+                }
+
+                /* Click */
+                .btn:active {
+                    transform: scale(0.97);
+                }
+
+                /* Shine animation */
+                .btn::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+                    transition: 0.5s;
+                }
+
+                .btn:hover::before {
+                    left: 100%;
+                }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .weak {
+            color: #EF4444;
+        }
+
+        .medium {
+            color: #F59E0B;
+        }
+
+        .strong {
+            color: #3B82F6;
+        }
+
+        .bar {
+            height: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            background: #334155;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            width: 0%;
+            transition: 0.5s;
+        }
+
+        .breach {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #FACC15; /* Yellow for visibility */
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #22C55E;
+            text-decoration: none;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>🔍 Password Analyzer</h2>
+
+        <form method="post">
+            <input type="password" name="password" placeholder="Enter your password..." required />
+            <button type="submit" class="btn">Analyze</button>
+        </form>
+
+        @if (ViewBag.Result != null)
+        {
+            var result = ViewBag.Result.ToString();
+            string cssClass = result == "Weak" ? "weak" : result == "Medium" ? "medium" : "strong";
+            string width = result == "Weak" ? "33%" : result == "Medium" ? "66%" : "100%";
+
+            <div class="result @cssClass">Result: @result</div>
+
+       
+
+
+        }
+
+        <a href="/Home/Generator" class="btn">Go to Generator →</a>
+    </div>
+</body>
+</html>
